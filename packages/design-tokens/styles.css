@@ -1,0 +1,51 @@
+/* Provisional architecture tokens; visual design approval is pending. */
+:root {
+  --surface-page: #faf8f5;
+  --surface-card: #fffdfb;
+  --surface-subtle: #f3ede4;
+  --text-primary: #30271f;
+  --text-secondary: #675c52;
+  --action-primary: #4d3a33;
+  --action-hover: #392a24;
+  --action-secondary: #2d4536;
+  --accent-gold: #a8703a;
+  --accent-terracotta: #d95d39;
+  --border-subtle: #e1d8cc;
+  --border-control: #8c7a69;
+  --focus-ring: #2d4536;
+  --status-error: #a63c34;
+  --status-success: #2d4536;
+  --status-warning: #71451e;
+}
+@theme inline {
+  --color-surface-page: var(--surface-page);
+  --color-surface-card: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-action-primary: var(--action-primary);
+  --color-action-hover: var(--action-hover);
+  --color-action-secondary: var(--action-secondary);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-terracotta: var(--accent-terracotta);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-control: var(--border-control);
+  --color-focus-ring: var(--focus-ring);
+  --color-status-error: var(--status-error);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: Georgia, serif;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+}
+@layer base {
+  body {
+    background: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}

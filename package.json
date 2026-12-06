@@ -1,0 +1,41 @@
+{
+  "name": "aumoha",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.22.3 <25"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --filter @aumoha/website dev",
+    "dev:all": "pnpm --parallel --filter @aumoha/website --filter @aumoha/onboarding --filter @aumoha/workspace --filter @aumoha/operations dev",
+    "build": "pnpm --filter @aumoha/website --filter @aumoha/onboarding --filter @aumoha/workspace --filter @aumoha/operations -r build",
+    "lint": "eslint apps packages --max-warnings 0",
+    "typecheck": "pnpm --filter @aumoha/website --filter @aumoha/onboarding --filter @aumoha/workspace --filter @aumoha/operations -r typecheck",
+    "test": "vitest run",
+    "format": "prettier --write apps packages scripts *.json *.mjs *.yaml README.md DEVELOPMENT.md",
+    "format:check": "prettier --check apps packages scripts *.json *.mjs *.yaml README.md DEVELOPMENT.md"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.5.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

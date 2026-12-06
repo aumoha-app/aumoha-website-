@@ -1,0 +1,4 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+@import "@aumoha/design-tokens/styles.css";
+@source "../../../../packages/ui/src";

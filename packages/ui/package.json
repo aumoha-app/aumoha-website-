@@ -1,0 +1,14 @@
+{
+  "name": "@aumoha/ui",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./button": "./src/button.tsx",
+    "./container": "./src/container.tsx",
+    "./text-field": "./src/text-field.tsx"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,7 @@
+References/
+.private/
+tmp/
+node_modules/
+.next/
+pnpm-lock.yaml
+coverage/

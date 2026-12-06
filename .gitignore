@@ -1,0 +1,47 @@
+# Private planning inputs and audit working material. Not a deployment boundary.
+/References/
+/references/
+/.private/
+/tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Future application outputs
+node_modules/
+.next/
+dist/
+out/
+coverage/
+playwright-report/
+test-results/
+
+# Local tooling and input archives
+*.tsbuildinfo
+.pnpm-store/
+*.log
+/*.zip
+/output/
+
+
+# Local credentials, agent state, caches and temporary files
+.aws/
+.ssh/
+.codex/
+.agents/
+.envrc
+.npmrc
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.turbo/
+.cache/
+.vercel/
