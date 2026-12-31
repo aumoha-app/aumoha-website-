@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>AuMoha heart paw</title>
+<g fill="#2e412e">
+<ellipse cx="11" cy="26" rx="6.4" ry="9" transform="rotate(-29 11 26)"/>
+<ellipse cx="24" cy="13" rx="6.8" ry="9.8" transform="rotate(-12 24 13)"/>
+<ellipse cx="40" cy="13" rx="6.8" ry="9.8" transform="rotate(12 40 13)"/>
+<ellipse cx="53" cy="26" rx="6.4" ry="9" transform="rotate(29 53 26)"/>
+<path d="M32 61C25 57 10 50 12 40C13 29 25 26 32 34C39 26 51 29 52 40C54 50 39 57 32 61Z"/>
+</g><path fill="#ceddbb" d="M20 42Q20 36 25 36Q29 36 32 41Q35 36 39 36Q44 36 44 42Q44 47 32 54Q20 47 20 42"/>
+</svg>
