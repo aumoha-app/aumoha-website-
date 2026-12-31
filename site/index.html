@@ -249,7 +249,7 @@ footer{flex-wrap:wrap}
 <button id="sosJoin" aria-haspopup="dialog">Want to help regularly? <u>Connect as a rescuer →</u></button>
 </section>
 <script>
-document.querySelector("#helpSteps").onclick=()=>document.querySelector("[aria-controls=helpGuide]").click();const guides=document.querySelectorAll('.switchSOS button');
+document.addEventListener("DOMContentLoaded",()=>{document.querySelector("#helpSteps").onclick=()=>document.querySelector("[aria-controls=helpGuide]").click()});const guides=document.querySelectorAll('.switchSOS button');
 guides.forEach(choice=>choice.onclick=()=>guides.forEach(b=>{
  b.setAttribute('aria-pressed',String(b===choice));
  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==choice;
