@@ -1,10 +1,11 @@
 # AuMoha ecosystem
 
-The consumer website on `main` uses the latest AuMoha redesign. Onboarding, workspace and operations remain separate placeholder apps.
+The consumer website on `main` uses the community design. Onboarding, workspace and operations remain separate placeholder apps.
 
 ## Website versions
 
-- `main` — current website in `apps/website/public`. Run `node website-content/build.mjs` from the repository root after editing the homepage or content. Commit the generated pages and route list together.
+- `main` — current website in `apps/website/public`. Run `node website-content/build.mjs` from the repository root after editing secondary page content. Commit the generated pages and route list together.
+- `archive/latest-redesign` — previous redesign before the community homepage became the default.
 - `archive/original-website` — original Next.js homepage.
 - `feature/premium-brand-website` — premium design.
 - `codex/aumoha-community-homepage` — community design in `site/`.

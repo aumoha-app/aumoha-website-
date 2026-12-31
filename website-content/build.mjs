@@ -1,10 +1,8 @@
 import fs from 'node:fs'
 import articles from './articles.mjs'
 import {journey} from './journey.mjs'
-const file='apps/website/public/index.html'
-const home=fs.readFileSync(file,'utf8')
-const header=home.match(/<a class="skip"[^]*?<\/header>/)[0].replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="aumoha.svg"','src="/aumoha.svg"')
-const footer=home.match(/<footer>[^]*?<\/footer>/)[0].replace('src="aumoha.svg"','src="/aumoha.svg"')
+const header=fs.readFileSync('website-content/header.html','utf8').replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="aumoha.svg"','src="/aumoha.svg"')
+const footer=fs.readFileSync('website-content/footer.html','utf8').replace('src="aumoha.svg"','src="/aumoha.svg"')
 function page(path,title,desc,body,css='',type='WebPage'){
  const dir='apps/website/public/'+path
  fs.mkdirSync(dir,{recursive:true})
@@ -17,7 +15,6 @@ const card=([id,title,topic,pic,desc],homepage=false)=>{
  const heading=homepage?'h3':'h2'
  return `<a href="/guides/${id}/" data-guide="${topic}" data-search="${desc}">${image(pic)}<div><span class="eyebrow">${topic}</span><${heading}>${title}</${heading}></div></a>`
 }
-fs.writeFileSync(file,home.replace(/<!--guides-->[^]*?<!--end-->/,'<!--guides-->'+[0,2,4].map(n=>card(articles[n],true)).join('')+'<!--end-->'))
 page('guides','Animal care guides','Practical advice for pet families, rescuers and neighbours.',`<div class="collection-head"><h1>Care guides</h1>
 <div class="tools"><label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search guides" placeholder="Search guides"></label>
 <select id="topic" aria-label="Filter by topic"><option value="">All topics</option>${[...new Set(articles.map(a=>a[2]))].map(t=>'<option>'+t+'</option>').join('')}</select></div></div>
