@@ -59,8 +59,26 @@ const applications=[
  ['marketplace','Marketplace sellers','store']
 ]
 const icon=name=>fs.readFileSync('website-content/icons/'+name+'.svg','utf8').replace('<svg','<svg aria-hidden="true"')
+const details={
+ rescuers:['circle.jpg','Help animals in your neighbourhood by arranging transport, accompanying them to a vet or checking on them after treatment. Tell us where and when you can help.'],
+ experts:['care.jpg','Help families and rescuers understand what care an animal needs. Share your qualifications, areas of expertise and where you practise.'],
+ caregivers:['sunset.webp','Offer everyday care for pets, from walks and grooming to boarding and pet sitting. Tell us which services you provide and the areas you cover.'],
+ ngo:['community.webp','Connect your shelter or rescue group with local volunteers and families. Share where you work and how you support rescue, fostering or adoption.'],
+ marketplace:['friends.webp','Introduce your pet care range to the AuMoha community. Tell us about your business, the products you sell and where you deliver.']
+}
+for(const [slug,name,symbol] of applications){
+ const [photo,description]=details[slug]
+ page('partners/'+slug,name,description,`
+ <div class="partner-photo"><img src="/${photo}" alt=""></div>
+ <div class="role-info">
+ <a class="role-back" href="/partners/">← All partner roles</a>
+ <span class="role-icon ${slug}">${icon(symbol)}</span>
+ <h1>${name}</h1><p>${description}</p>
+ <a class="btn" href="https://onboarding.aumoha.com/${slug}/index.html">Open application form ${icon('arrow-up-right')}</a>
+ </div>`,'partner-page role-page')
+}
 const choices=applications.map(([slug,name,symbol])=>
- `<a href="https://onboarding.aumoha.com/${slug}/index.html" aria-label="Apply as ${name}">
+ `<a href="/partners/${slug}/">
  <span class="role-icon">${icon(symbol)}</span>${name}${icon('arrow-up-right')}</a>`).join('')
 page('partners','Partner with AuMoha','Find the official application for rescuers, volunteers, veterinary professionals, caregivers, NGOs and sellers.',
  `<div class="partner-photo"><img src="/friends.webp" alt="A caregiver with a dog and a cat"></div>

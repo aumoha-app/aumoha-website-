@@ -179,10 +179,10 @@ footer .legal-links strong{width:100%}
 .applications a{display:flex;align-items:center;gap:18px;min-height:78px;border-top:1px solid #dcdcd2;font:700 clamp(18px,1.5vw,22px)/1.3 'Nunito Sans',sans-serif;letter-spacing:-.025em;transition:color .2s}
 .applications a:last-child{border-bottom:1px solid #dcdcd2}
 .role-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#e2eadb;color:#365237;border-radius:16px;transition:transform .22s}
-.applications a:nth-child(2) .role-icon{background:#e4ebf1;color:#325575}
-.applications a:nth-child(3) .role-icon{background:#f5e4d4;color:#8b4a25}
-.applications a:nth-child(4) .role-icon{background:#ebe5f1;color:#63507e}
-.applications a:nth-child(5) .role-icon{background:#f4ebcd;color:#75561b}
+.applications a:nth-child(2) .role-icon,.role-icon.experts{background:#e4ebf1;color:#325575}
+.applications a:nth-child(3) .role-icon,.role-icon.caregivers{background:#f5e4d4;color:#8b4a25}
+.applications a:nth-child(4) .role-icon,.role-icon.ngo{background:#ebe5f1;color:#63507e}
+.applications a:nth-child(5) .role-icon,.role-icon.marketplace{background:#f4ebcd;color:#75561b}
 .applications svg{stroke-width:1.8}
 .applications a>svg{width:21px;margin-left:auto;flex:none;color:#566552;transition:transform .22s}
 .applications a:hover{color:#385735;text-decoration:none}
@@ -205,3 +205,18 @@ footer .legal-links strong{width:100%}
  .role-icon{width:42px;height:42px;border-radius:14px}
  .partner-help{display:block;text-align:center;font-size:14px}
 }
+.role-info{padding:24px 0}
+.role-back{display:inline-block;color:#485941;font-size:16px;font-weight:650;margin-bottom:36px}
+.role-info h1{font-size:clamp(34px,4vw,59px);line-height:1.06;margin:16px 0}
+.role-info p{font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:#53544c;max-width:42ch;margin:0 0 28px}
+.role-info .btn{background:#304930;color:white;font-size:17px}
+.role-info .btn:hover{background:#426242}
+.role-info .btn svg{width:19px}
+@media(max-width:820px){
+ .role-info{padding:0}
+ .role-page .partner-photo{display:block;height:clamp(132px,39vw,215px);margin-bottom:22px}
+ .role-page .partner-photo img{border-radius:20px 56px 20px 20px}
+ .role-back{margin-bottom:22px}
+ .role-info .btn{width:100%;padding:14px 10px}
+}
+@media(max-width:820px){.role-page .partner-photo img[src="/friends.webp"]{object-position:center 34%}}
