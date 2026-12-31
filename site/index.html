@@ -288,6 +288,7 @@ h1,h2,h3,.brand{letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(36px,4
 #criteria{padding:12px;background:var(--blue);border-radius:14px}
 #onboard label{display:block;font-size:15px;font-weight:700;margin:9px 0}
 #onboard input,#onboard textarea{display:block;width:100%;font:400 16px/1.4 "DM Sans",sans-serif;border:1px solid #818779;border-radius:12px;padding:9px;margin-top:4px}
+#about a#join{display:inline-flex}
 #onboard .btn,#startRole{background:#292b24;color:white;margin:8px 0}
 #onboard .btn:hover,#startRole:hover{background:#465b40}
 #onboard small{overflow-wrap:anywhere}</style>
@@ -321,7 +322,7 @@ h1,h2,h3,.brand{letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(36px,4
 <a class="btn sos" href="https://aumoha.com/circle">Find nearby requests ↗</a>
 </div>
 <small>SOS requests go to the community. A response depends on local availability. No ambulance is dispatched automatically.</small>
-<button id="sosJoin" aria-haspopup="dialog">Want to help regularly? <u>Connect as a rescuer →</u></button>
+<a id="sosJoin" href="https://onboarding.aumoha.com/rescuers/index.html?role=Rescuer">Want to help regularly? <u>Connect as a rescuer →</u></a>
 </section>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{document.querySelector("#helpSteps").onclick=()=>document.querySelector("[aria-controls=helpGuide]").click()});const guides=document.querySelectorAll('.switchSOS button');
@@ -329,7 +330,6 @@ guides.forEach(choice=>choice.onclick=()=>guides.forEach(b=>{
  b.setAttribute('aria-pressed',String(b===choice));
  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==choice;
 }));
-document.querySelector('#sosJoin').onclick=()=>document.querySelector('#rescueForm').showModal();
 </script>
 <section id="circle"><img src="circle.jpg" alt="Neighbours spending time with street dogs"><article><h2>Mohalla Circle</h2>
 <p>Meet the people who care for animals on your street. Share updates and find out who can help nearby.</p>
@@ -343,32 +343,21 @@ document.querySelector('#sosJoin').onclick=()=>document.querySelector('#rescueFo
 <dialog id="roles" aria-labelledby="roleTitle">
 <form method="dialog"><button aria-label="Close role picker">×</button></form>
 <h2 id="roleTitle">Choose your partner role</h2>
-<div class="choices" role="group" aria-label="Partner roles"><button type="button" data-note="Offer online consultations and scheduled clinic visits. Share your practice location and availability." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Veterinarians">Veterinarians</button><button type="button" data-note="Support behaviour, nutrition, training or physiotherapy. Describe your qualifications and specialist experience." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Animal%20experts">Animal experts</button><button type="button" data-note="Provide gentle coat care. Describe your handling methods and how you sanitise equipment." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Groomers">Groomers</button><button type="button" data-note="Offer supervised stays. Share your facilities, capacity and supervision arrangements." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Boarders">Boarders</button><button type="button" data-note="Provide regular walks. Include your routes, schedule and handling experience." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Pet%20walkers">Pet walkers</button><button type="button" data-note="Supply food, toys and care essentials. Describe your products, sourcing and delivery areas." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Marketplace%20sellers">Marketplace sellers</button><button type="button" data-note="Assess urgent cases and coordinate safe transport through Mohalla Circle. Review covers identity, operating area and safe handling orientation." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Rescuers">Rescuers</button><button type="button" data-note="Coordinate rehabilitation, shelter care and adoption. Share your organisation’s location, facilities and capacity." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20NGOs%20%26%20shelters">NGOs & shelters</button><button type="button" data-note="Help with feeding, fostering or transport. Share your city, availability and the tasks you can take on." data-mail="mailto:aumohaapp@gmail.com?subject=Aumoha%20onboarding%20%E2%80%93%20Volunteers">Volunteers</button></div>
+<div class="choices" role="group" aria-label="Partner roles"><button type="button" data-note="Offer online consultations and scheduled clinic visits. Share your practice location and availability." data-application="https://onboarding.aumoha.com/experts/index.html?role=Veterinarian">Veterinarians</button><button type="button" data-note="Support behaviour, nutrition, training or physiotherapy. Describe your qualifications and specialist experience." data-application="https://onboarding.aumoha.com/experts/index.html">Animal experts</button><button type="button" data-note="Provide gentle coat care. Describe your handling methods and how you sanitise equipment." data-application="https://onboarding.aumoha.com/caregivers/index.html?role=groom">Groomers</button><button type="button" data-note="Offer supervised stays. Share your facilities, capacity and supervision arrangements." data-application="https://onboarding.aumoha.com/caregivers/index.html?role=board">Boarders</button><button type="button" data-note="Provide regular walks. Include your routes, schedule and handling experience." data-application="https://onboarding.aumoha.com/caregivers/index.html?role=walk">Pet walkers</button><button type="button" data-note="Supply food, toys and care essentials. Describe your products, sourcing and delivery areas." data-application="https://onboarding.aumoha.com/marketplace/index.html">Marketplace sellers</button><button type="button" data-note="Assess urgent cases and coordinate safe transport through Mohalla Circle. Review covers identity, operating area and safe handling orientation." data-application="https://onboarding.aumoha.com/rescuers/index.html?role=Rescuer">Rescuers</button><button type="button" data-note="Coordinate rehabilitation, shelter care and adoption. Share your organisation’s location, facilities and capacity." data-application="https://onboarding.aumoha.com/ngo/index.html">NGOs & shelters</button><button type="button" data-note="Help with feeding, fostering or transport. Share your city, availability and the tasks you can take on." data-application="https://onboarding.aumoha.com/rescuers/index.html?role=Volunteer">Volunteers</button></div>
 <div class="roleInfo" aria-live="polite"><h3></h3><p></p><button class="btn" id="startRole">View onboarding steps →</button></div>
 <small>Select a role to see what Aumoha reviews before listing a partner.</small>
 <div id="onboard" hidden>
 <button id="backRole" type="button">← Change role</button>
 <h3>What Aumoha checks</h3><p id="criteria"></p><details><summary>What to prepare for verification</summary><p id="prep"></p></details>
-<p>Start with a short introduction. Aumoha reviews each enquiry before approval. Keep documents and ID numbers out of this email.</p>
-<form id="partnerIntro">
-<label>Name or organisation<input autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
-<label>Contact email<input type="email" autocomplete="email" required maxlength="120"></label>
-<label>City and locality<input required maxlength="100" pattern=".*\S.*"></label>
-<label>Services and availability<textarea rows="3" required maxlength="450"></textarea></label>
-<button class="btn" type="submit">Review my enquiry →</button>
-</form>
-<div id="reviewRole" hidden>
-<label>Message for aumohaapp@gmail.com<textarea readonly rows="7"></textarea></label>
-<p>Send this message from your email app or copy it into your preferred email service. Nothing has been sent yet.</p>
-<a class="btn">Open email app ↗</a> <button id="copyRole">Copy message</button>
-<small role="status"></small><button id="editRole">Edit details</button>
-</div></div>
+<a class="btn" id="applyRole" href="https://onboarding.aumoha.com/">Open application form ↗</a>
+</div>
 </dialog>
 </section>
 <script>
 const picker=document.querySelector('#roles'), choices=picker.querySelectorAll('.choices button');
 const checks=["Registration council credentials, clinic address, and consultation hours reviewed manually.","Qualifications, practice scope boundaries, and non-clinical care alignment verified.","Handling practices, equipment hygiene checklist, and studio/home-visit scope checked.","Facility environment, maximum simultaneous animal capacity, and emergency escalation plan reviewed.","Identity verification, safe-leash handling expectations, and service zone coverage checked.","Business documentation, product provenance, and fulfilment SLAs reviewed before catalog listing.","Identity check, local operating zone, and safe handling orientation confirmed.","Organization registration, authorized representative confirmation, and shelter capacity context.","Local city assignment, availability preferences, and role safety guidance."];
-const prepare=["Government ID, qualification certificate, council registration, hours and proposed fees.","Government ID, qualifications, services, availability and proposed fees.","Experience, service area, grooming options, hygiene practices and availability.","Facility details, capacity, supervision arrangements and emergency plans.","Walking areas, experience, availability and safe handling practices.","Business and contact details, sourcing, delivery coverage and fulfilment plans. Confirm commission and payout terms before activation.","WhatsApp number, city, locality, travel radius and availability. Registration alone does not activate SOS alerts.","Authorised contact, areas served, capacity and registration documents if registered.","WhatsApp number, city, locality and availability. For fostering, include how many animals you can host and for how long."];const panel=picker.querySelector('#onboard'),form=picker.querySelector('#partnerIntro'),review=picker.querySelector('#reviewRole'),title=picker.querySelector('#roleTitle'),draft=review.querySelector('textarea'),note=form.querySelector('textarea');
+const prepare=["Government ID, qualification certificate, council registration, hours and proposed fees.","Government ID, qualifications, services, availability and proposed fees.","Experience, service area, grooming options, hygiene practices and availability.","Facility details, capacity, supervision arrangements and emergency plans.","Walking areas, experience, availability and safe handling practices.","Business and contact details, sourcing, delivery coverage and fulfilment plans. Confirm commission and payout terms before activation.","WhatsApp number, city, locality and availability. Registration alone does not activate SOS alerts.","Authorised contact, areas served, capacity and registration documents if registered.","WhatsApp number, city, locality and availability. For fostering, include how many animals you can host and for how long."];
+const panel=picker.querySelector('#onboard'), title=picker.querySelector('#roleTitle');
 let selected;
 function showRole(b){
  selected=b;
@@ -382,34 +371,15 @@ function stage(open){
  title.textContent=open?selected.textContent+' · Onboarding':'Choose your partner role';
  picker.scrollTop=0;
 }
-function resetIntro(){
- form.reset();note.setCustomValidity('');draft.value='';review.querySelector('a').removeAttribute('href');
- form.hidden=false;review.hidden=true;stage(false)
-}
-picker.addEventListener('close',resetIntro);
+picker.addEventListener('close',()=>stage(false));
 picker.querySelector('#startRole').onclick=()=>{
  const i=Array.from(choices).indexOf(selected);
  picker.querySelector('#criteria').textContent=checks[i];picker.querySelector("#prep").textContent=prepare[i];
- note.placeholder="Describe your work, service area and usual hours.";
+ picker.querySelector('#applyRole').href=selected.dataset.application;
  stage(true);picker.querySelector('#backRole').focus();
 };
-picker.querySelector('#backRole').onclick=()=>{resetIntro();selected.focus()};
-note.oninput=()=>note.setCustomValidity('');
-form.onsubmit=e=>{
- e.preventDefault();
- if(!note.value.trim()){note.setCustomValidity('Please describe your availability.');note.reportValidity();return}
- const lines=Array.from(form.querySelectorAll('label'),l=>l.firstChild.textContent+': '+l.lastElementChild.value.trim());
- const subject='Aumoha onboarding – '+selected.textContent;
- draft.value=[subject,'',...lines,'','Please let me know the next steps for verification.'].join('\n');
- review.querySelector('a').href='mailto:aumohaapp@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft.value);
- review.querySelector('small').textContent='';form.hidden=true;review.hidden=false;draft.focus();draft.scrollTop=0;
-};
-picker.querySelector('#editRole').onclick=()=>{review.hidden=true;form.hidden=false;note.focus()};
-picker.querySelector('#copyRole').onclick=async()=>{
- const status=review.querySelector('small');
- try{await navigator.clipboard.writeText(draft.value);status.textContent='Message copied. Send it to aumohaapp@gmail.com.'}
- catch{draft.select();status.textContent='Use your device’s Copy command to copy the selected message.'}
-};choices.forEach(b=>b.onclick=()=>showRole(b));
+picker.querySelector('#backRole').onclick=()=>{stage(false);selected.focus()};
+choices.forEach(b=>b.onclick=()=>showRole(b));
 showRole(choices[0]);
 document.querySelector('#choose').onclick=()=>picker.showModal();
 
@@ -424,21 +394,9 @@ document.querySelector('#choose').onclick=()=>picker.showModal();
 <div class="principle"><button aria-expanded="false" aria-controls="lane4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg>Cultural Revival</button><p id="lane4" hidden>Bring back the spirit of the Indian mohalla. Learn who feeds the animals on your lane and offer to cover a day when they’re away.</p></div>
 </div>
 <aside><div><h3>Do you rescue animals?</h3><p>Share your locality and the help you can offer. Our team reviews introductions before connecting rescuers with the community.</p></div><div class="rescueLinks">
-<button id="join" aria-haspopup="dialog">Connect as a rescuer →</button>
+<a class="btn" id="join" href="https://onboarding.aumoha.com/rescuers/index.html?role=Rescuer">Connect as a rescuer →</a>
 <a href="https://aumoha.com/">Open Aumoha ↗</a></div></aside>
-<dialog id="rescueForm" aria-labelledby="rescueTitle">
-<form method="dialog"><button aria-label="Close rescuer form">×</button></form>
-<h2 id="rescueTitle">Introduce yourself to Aumoha</h2>
-<p>This email is for joining the network. For an animal in distress, use <a href="https://aumoha.com/sos">Rescue SOS</a>.</p>
-<form id="intro">
-<label>Your name<input required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
-<label>City and neighbourhood<input required maxlength="100" placeholder="Locality only, no street address" pattern=".*\S.*"></label>
-<label>Contact email<input type="email" required autocomplete="email" maxlength="120"></label>
-<label>How can you help?<textarea required rows="2" maxlength="350" placeholder="For example, transport on weekends or short-term fostering"></textarea></label>
-<small>Review and send your details to aumohaapp@gmail.com in your email app. This page doesn’t store your details or send them automatically.</small>
-<button type="submit">Prepare email ↗</button>
-<p id="fallback" hidden>If your email app didn’t open, copy your introduction and email it to aumohaapp@gmail.com.<textarea readonly aria-label="Your introduction"></textarea></p>
-</form></dialog></section>
+</section>
 <script>
 const values=document.querySelectorAll('.intent button');
 values.forEach(b=>b.onclick=()=>{
@@ -449,17 +407,6 @@ values.forEach(b=>b.onclick=()=>{
  document.getElementById(v.getAttribute('aria-controls')).hidden=!active;
  });
 });
-const contact=document.querySelector('#rescueForm'),intro=document.querySelector('#intro'),fallback=document.querySelector('#fallback');
-document.querySelector('#join').onclick=()=>contact.showModal();
-contact.onclose=()=>{intro.reset();fallback.hidden=true;intro.querySelector("textarea").setCustomValidity("");fallback.querySelector('textarea').value=''};
-intro.oninput=()=>{fallback.hidden=true;intro.querySelector("textarea").setCustomValidity("")};
-intro.onsubmit=e=>{
- e.preventDefault();
- const note=intro.querySelector("textarea");if(!note.value.trim()){note.setCustomValidity("Tell us how you can help.");note.reportValidity();return}const fields=Array.from(intro.querySelectorAll('label')).map(l=>l.firstChild.textContent+': '+l.lastElementChild.value.trim());
- const body=['Hello Aumoha,','I would like to connect with the local rescue network.',...fields].join('\n');
- fallback.querySelector('textarea').value=body;fallback.hidden=false;
- location.href='mailto:aumohaapp@gmail.com?subject=Rescuer%20introduction&body='+encodeURIComponent(body)
-};
 </script></main>
 <footer><a href="#main"><b>Aumoha ↑</b></a><a href="https://aumoha.com/">Open app ↗</a><a href="/guides/">Care guides</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a><a href="mailto:aumohaapp@gmail.com">aumohaapp@gmail.com</a></footer><script>const filters=document.querySelectorAll(".filters button");filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(t=>t.setAttribute("aria-pressed",t===b));document.querySelectorAll(".grid a").forEach((a,j)=>a.hidden=i!==0&&[1,1,2,3][j]!==i)})</script></html>
 
