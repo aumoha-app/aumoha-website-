@@ -69,9 +69,9 @@ const details={
 for(const [slug,name,symbol] of applications){
  const [photo,description]=details[slug]
  page('partners/'+slug,name,description,`
+ <a class="role-back" href="/partners/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7M3 12h18"/></svg>Back to roles</a>
  <div class="partner-photo"><img src="/${photo}" alt=""></div>
  <div class="role-info">
- <a class="role-back" href="/partners/">← All partner roles</a>
  <span class="role-icon ${slug}">${icon(symbol)}</span>
  <h1>${name}</h1><p>${description}</p>
  <a class="btn" href="https://onboarding.aumoha.com/${slug}/index.html">Open application form ${icon('arrow-up-right')}</a>
