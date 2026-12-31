@@ -38,3 +38,5 @@ if(devices.length){
  choose(/Android/i.test(navigator.userAgent)?1:/iPhone|iPad/i.test(navigator.userAgent)?0:2)
 }
 })()
+
+document.querySelector('#print')?.addEventListener('click',()=>window.print())

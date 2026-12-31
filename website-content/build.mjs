@@ -3,13 +3,13 @@ import articles from './articles.mjs'
 import {journey} from './journey.mjs'
 const file='site/index.html'
 const home=fs.readFileSync(file,'utf8')
-const header=home.match(/<a class="skip"[^]*?<\/header>/)[0].replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="mark.svg"','src="/mark.svg"')
-const footer=home.match(/<footer>[^]*?<\/footer>/)[0].replace('src="mark.svg"','src="/mark.svg"')
+const header=home.match(/<a class="skip"[^]*?<\/header>/)[0].replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="aumoha.svg"','src="/aumoha.svg"')
+const footer=home.match(/<footer>[^]*?<\/footer>/)[0].replace('src="aumoha.svg"','src="/aumoha.svg"')
 function page(path,title,desc,body,css='',type='WebPage'){
  const dir='site/'+path
  fs.mkdirSync(dir,{recursive:true})
  const schema={'@context':'https://schema.org','@type':type,headline:title,description:desc,publisher:{'@type':'Organization',name:'AuMoha'}}
- fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | AuMoha</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/core.css"><link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script></head><body>${header}<main id="main" class="page ${css}">${body}</main>${footer}</body></html>`)
+ fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | AuMoha</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="/aumoha.svg"><link rel="stylesheet" href="/core.css"><link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script></head><body>${header}<main id="main" class="page ${css}">${body}</main>${footer}</body></html>`)
 }
 const link=(href,text)=>`<a class="btn" href="${href}">${text} →</a>`
 const image=src=>`<img src="/${src}" alt="" loading="lazy">`
@@ -24,3 +24,22 @@ for(const [id,title,topic,pic,desc,...parts] of articles){
 page('journey','From rescue to recovery','Explore nine steps in an animal rescue, from the first report to continued care.',`<div class="eyebrow">Community rescue</div><h1>From rescue to recovery</h1><p>Who helps at each step? Follow one possible path. Local support varies and opening SOS does not guarantee a response. For urgent help, contact a nearby vet or rescue group directly.</p>${link('/#how','How SOS works')}<div class="steps">${journey.map(([t,p],i)=>'<details name="stage" '+(i===0?'open':'')+'><summary><b>'+(i+1)+'</b>'+t+'</summary><p>'+p+'</p></details>').join('')}</div>${link('/guides/rescue-handover/','Read the handover checklist')}`,'essay')
 page('rourkela','Animal care in Rourkela','Join local animal care efforts in Rourkela, Odisha.',`<div><div class="eyebrow">Rourkela · Odisha</div><h1>Start with your street.</h1><p>Rourkela is AuMoha’s proposed first city. Talk to the people who already care for animals in your lane, then check Mohalla Circle for local updates. Coverage varies by area.</p>${link('https://aumoha.com/circle','Open Mohalla Circle')}<h2>Offer a helping hand</h2><p>Agree on a water bowl rota, volunteer for transport or help coordinate a clinic visit.</p><a href="/guides/rourkela-community-animal-care/"><u>Start a neighbourhood care circle →</u></a><p><a href="/#partners">Explore partner roles →</a></p></div>${image('circle.jpg')}`,'local')
 page('install','Install AuMoha','Add the AuMoha web app to your home screen on iPhone, Android or desktop.',`<div><div class="eyebrow">Keep AuMoha close</div><h1>Install AuMoha</h1><p>Open the web app at aumoha.com first. Follow the instructions there to save the app to your device.</p><div class="chips">${['iPhone','Android','Desktop'].map(d=>'<button data-device>'+d+'</button>').join('')}</div><div aria-live="polite">${['In Safari, tap Share, then Add to Home Screen. Review the name and tap Add.','In Chrome, open the three-dot menu. Choose Install app or Add to Home screen and follow the prompts.','In Chrome or Edge, look for the install icon in the address bar or the Apps option in the browser menu.'].map(p=>'<p data-instructions>'+p+'</p>').join('')}</div>${link('https://aumoha.com/','Open AuMoha')}<p>If the option is missing, open the link in your usual browser. You can use AuMoha without installing it.</p></div><img class="phone" src="/app.webp" alt="AuMoha app sign-in screen with Install in the top right">`,'local')
+
+// Preserve the original gold emblem and frame the artwork without its wide margins.
+fs.writeFileSync('site/aumoha.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="211 221 580 580"><image width="1024" height="1024" href="data:image/jpeg;base64,'+fs.readFileSync('site/aumoha-logo.jpg').toString('base64')+'"/></svg>')
+const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+for(const [key,title,summary,other,label] of [
+ ['privacy','Privacy Policy','How AuMoha handles personal information across its website, app and related services.','terms','Terms &amp; Conditions'],
+ ['terms','Terms &amp; Conditions','Terms governing access to the AuMoha website, app and related services.','privacy','Privacy Policy']
+]){
+ const {intro,sections}=JSON.parse(fs.readFileSync('website-content/'+key+'.json','utf8'))
+ const toc=sections.map(([n,t])=>`<a href="#section-${n}">${n}. ${escapeText(t)}</a>`).join('')
+ const body=sections.map(([n,t,p])=>`<section id="section-${n}"><h2>${n}. ${escapeText(t)}</h2><p>${escapeText(p)}</p></section>`).join('')
+ page(key,title,summary,`<div class="eyebrow">AuMoha · Legal</div><h1>${title}</h1>
+ <p>Version 1.0 · Effective 24 August 2026</p>
+ <div class="legal-actions"><a href="/${other}/">${label} →</a><button type="button" id="print">Print or save PDF</button></div>
+ <details id="contents"><summary>Contents · ${sections.length} sections</summary>${toc}</details>
+ ${intro.map(p=>'<p>'+escapeText(p)+'</p>').join('')}${body}
+ <p>Arvista Nova Private Limited<br>Registered Office: Rourkela, Odisha, India<br><a href="mailto:support.aumoha@gmail.com">support.aumoha@gmail.com</a></p>
+ <a href="#main">Back to top ↑</a>`,'essay policy')
+}

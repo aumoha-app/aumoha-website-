@@ -66,3 +66,17 @@ footer .brand img{width:34px}
  footer .brand{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.reads a:hover,.brand:hover img{transform:none}}
+.brand img{mix-blend-mode:multiply}
+.brand:hover img{transform:scale(1.04)}
+footer .legal-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;flex-basis:100%;border-top:1px solid #dedad3;padding:18px 0 8px}
+.legal-links strong{color:#395133}
+.policy{overflow-wrap:anywhere}
+.policy .legal-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.policy a{text-decoration:underline;text-underline-offset:4px;color:#395133}
+.policy details{margin:28px 0;background:#e3e8dc;padding:10px 20px;border-radius:18px}
+.policy summary{font-weight:700;cursor:pointer}
+.policy details a{display:block;padding:8px 0;font-size:14px}
+.policy section{scroll-margin-top:16px;border-top:1px solid #dedad3;padding-top:8px;margin-top:30px}
+.policy section p{white-space:pre-line}
+.policy section h2{font:700 clamp(20px,3vw,25px)/1.35 'Nunito Sans',sans-serif;margin:16px 0;letter-spacing:0}
+@media print{header,footer,.skip,.legal-actions,#contents,.policy>a{display:none!important}.policy{padding:0}.policy p{font-size:11pt}.policy h2{break-after:avoid}body{background:white}}

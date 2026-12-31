@@ -2,8 +2,8 @@
 <html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore pet care, report a street animal in distress and connect with neighbours through AuMoha’s Mohalla Circle."><title>AuMoha | Pet care and community rescue</title>
 
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="core.css"><link rel="stylesheet" href="pages.css"><script defer src="pages.js"></script>
-<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="mark.svg" alt="">AuMoha</a>
+<link rel="icon" href="aumoha.svg"><link rel="stylesheet" href="core.css"><link rel="stylesheet" href="pages.css"><script defer src="pages.js"></script>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="aumoha.svg" alt="">AuMoha</a>
 
 <nav id="navigation"><a href="#pillars">Services</a><a href="#how">SOS guide</a><a href="#circle">Mohalla Circle</a><a href="#partners">Partners</a><a href="/guides/">Care guides</a><a href="/install/">Install app</a><a href="#about">About</a></nav><a class="btn sos" href="https://aumoha.com/sos">Rescue SOS →</a><button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button></header>
 <main id="main"><section class="hero"><div class="pets"><img src="pets.png" alt="A Labrador puppy and kitten with two illustrated caregivers"></div><h1>Care for pets.<br>A lifeline for strays.</h1>
@@ -98,7 +98,7 @@ document.querySelector('#choose').onclick=()=>picker.showModal();
 <label>City and neighbourhood<input required maxlength="100" placeholder="Locality only, no street address" pattern=".*\S.*"></label>
 <label>Contact email<input type="email" required autocomplete="email" maxlength="120"></label>
 <label>How can you help?<textarea required rows="2" maxlength="350" placeholder="For example, transport on weekends or short-term fostering"></textarea></label>
-<small>Review and send your details to aumohaapp@gmail.com in your email app. This page doesn’t store your details or send them automatically.</small>
+<small>Review and send your details to aumohaapp@gmail.com in your email app. This page doesn’t store your details or send them automatically. <a href="/privacy/" target="_blank" rel="noopener"><u>Privacy Policy</u></a></small>
 <button type="submit">Prepare email →</button>
 <p id="fallback" hidden>If your email app didn’t open, copy your introduction and email it to aumohaapp@gmail.com.<textarea readonly aria-label="Your introduction"></textarea></p>
 </form></dialog></section>
@@ -120,7 +120,7 @@ intro.onsubmit=e=>{
 </script>
 <section class="page preview"><div class="eyebrow">Care guides</div><h2>Small ways to make a difference.</h2>
 <div class="reads"><!--guides--><a href="/guides/report-an-injured-street-dog/" data-guide="Rescue"><img src="/community.webp" alt="" loading="lazy"><span class="eyebrow">Rescue</span><h3>How to report an injured street dog safely →</h3><p>A useful report helps a responder find the right place without asking you to put yourself in danger. Start with what you can see.</p></a><a href="/guides/prepare-for-a-vet-consultation/" data-guide="Pet care"><img src="/care.jpg" alt="" loading="lazy"><span class="eyebrow">Pet care</span><h3>What to prepare for a veterinary consultation →</h3><p>An accurate timeline gives a vet a better starting point than a long list of possible diagnoses. For urgent symptoms, contact a local clinic immediately.</p></a><a href="/guides/fostering-for-the-first-time/" data-guide="Community"><img src="/friends.webp" alt="" loading="lazy"><span class="eyebrow">Community</span><h3>Before you foster a dog or cat for the first time →</h3><p>Temporary care works best when everyone understands what happens if the placement lasts longer than expected.</p></a><!--end--></div><a class="btn" href="/guides/">Browse all guides →</a></section></main>
-<footer><a class="brand" href="/"><img src="mark.svg" alt="">AuMoha</a><a href="/journey/">Rescue journey</a><a href="/rourkela/">Rourkela</a><a href="/guides/">Care guides</a><a href="/install/">Install app</a><a href="https://aumoha.com/">Open app →</a><a href="https://aumoha.com/privacy">Privacy</a><a href="https://aumoha.com/terms">Terms</a><a href="mailto:aumohaapp@gmail.com">aumohaapp@gmail.com</a></footer><script>const filters=document.querySelectorAll(".filters button");filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(t=>t.setAttribute("aria-pressed",t===b));document.querySelectorAll(".grid a").forEach((a,j)=>a.hidden=i!==0&&[1,1,2,3][j]!==i)})</script></html>
+<footer><a class="brand" href="/"><img src="aumoha.svg" alt="">AuMoha</a><a href="/journey/">Rescue journey</a><a href="/rourkela/">Rourkela</a><a href="/guides/">Care guides</a><a href="/install/">Install app</a><a href="https://aumoha.com/">Open app →</a><section class="legal-links" aria-label="Legal"><strong>Legal</strong><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></section><a href="mailto:aumohaapp@gmail.com">aumohaapp@gmail.com</a></footer><script>const filters=document.querySelectorAll(".filters button");filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(t=>t.setAttribute("aria-pressed",t===b));document.querySelectorAll(".grid a").forEach((a,j)=>a.hidden=i!==0&&[1,1,2,3][j]!==i)})</script></html>
 
 
 
