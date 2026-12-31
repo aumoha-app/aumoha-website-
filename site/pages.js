@@ -12,20 +12,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
 const input=document.querySelector('#search')
 if(input){
- const buttons=[...document.querySelectorAll('[data-topic]')],reset=document.querySelector('#reset')
- let active=0
+ const topic=document.querySelector('#topic'),reset=document.querySelector('#reset')
  function filter(){
+  const query=input.value.trim().toLowerCase()
   let n=0
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',active===i))
   for(const item of document.querySelectorAll('[data-guide]')){
-   item.hidden=!!((active&&item.dataset.guide!==buttons[active].textContent)||!item.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+   const text=[item.dataset.guide,item.querySelector('h2').textContent,item.dataset.search].join(' ').toLowerCase()
+   item.hidden=Boolean((topic.value&&item.dataset.guide!==topic.value)||!text.includes(query))
    if(!item.hidden)n++
   }
-  document.querySelector('#results').textContent=n?n+(n===1?' guide':' guides'):'No matching guides. Try another topic or clear your search.'
-  reset.hidden=!active&&!input.value
+  reset.hidden=!topic.value&&!query
+  document.querySelector('#results').textContent=reset.hidden?'':n?n+(n===1?' guide':' guides'):'No matching guides.'
  }
- buttons.forEach((b,i)=>b.onclick=()=>{active=i;filter()})
- reset.onclick=()=>{input.value='';active=0;filter();input.focus()}
+ topic.onchange=filter
+ reset.onclick=()=>{input.value='';topic.value='';input.focus();filter()}
  input.oninput=filter;filter()
 }
 const devices=[...document.querySelectorAll('[data-device]')]
