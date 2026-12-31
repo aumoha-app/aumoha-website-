@@ -1,6 +1,13 @@
 # AuMoha ecosystem
 
-Private development monorepo. Foundation phase authorized on 6 December 2026.
+The consumer website on `main` uses the latest AuMoha redesign. Onboarding, workspace and operations remain separate placeholder apps.
+
+## Website versions
+
+- `main` — current website in `apps/website/public`. Run `node website-content/build.mjs` from the repository root after editing the homepage or content. Commit the generated pages and route list together.
+- `archive/original-website` — original Next.js homepage.
+- `feature/premium-brand-website` — premium design.
+- `codex/aumoha-community-homepage` — community design in `site/`.
 The four applications contain minimal placeholders; visual design and business implementation remain pending.
 
 ## Start locally

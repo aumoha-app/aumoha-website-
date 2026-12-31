@@ -1,12 +1,12 @@
 import fs from 'node:fs'
 import articles from './articles.mjs'
 import {journey} from './journey.mjs'
-const file='site/index.html'
+const file='apps/website/public/index.html'
 const home=fs.readFileSync(file,'utf8')
 const header=home.match(/<a class="skip"[^]*?<\/header>/)[0].replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="aumoha.svg"','src="/aumoha.svg"')
 const footer=home.match(/<footer>[^]*?<\/footer>/)[0].replace('src="aumoha.svg"','src="/aumoha.svg"')
 function page(path,title,desc,body,css='',type='WebPage'){
- const dir='site/'+path
+ const dir='apps/website/public/'+path
  fs.mkdirSync(dir,{recursive:true})
  const schema={'@context':'https://schema.org','@type':type,headline:title,description:desc,publisher:{'@type':'Organization',name:'AuMoha'}}
  fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | AuMoha</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="/aumoha.svg"><link rel="stylesheet" href="/core.css"><link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script></head><body>${header}<main id="main" class="page ${css}">${body}</main>${footer}</body></html>`)
@@ -33,7 +33,7 @@ page('rourkela','Animal care in Rourkela','Join local animal care efforts in Rou
 page('install','Install AuMoha','Add the AuMoha web app to your home screen on iPhone, Android or desktop.',`<div><div class="eyebrow">Keep AuMoha close</div><h1>Install AuMoha</h1><p>Open the web app at aumoha.com first. Follow the instructions there to save the app to your device.</p><div class="chips">${['iPhone','Android','Desktop'].map(d=>'<button data-device>'+d+'</button>').join('')}</div><div aria-live="polite">${['In Safari, tap Share, then Add to Home Screen. Review the name and tap Add.','In Chrome, open the three-dot menu. Choose Install app or Add to Home screen and follow the prompts.','In Chrome or Edge, look for the install icon in the address bar or the Apps option in the browser menu.'].map(p=>'<p data-instructions>'+p+'</p>').join('')}</div>${link('https://aumoha.com/','Open AuMoha')}<p>If the option is missing, open the link in your usual browser. You can use AuMoha without installing it.</p></div><img class="phone" src="/app.webp" alt="AuMoha app sign-in screen with Install in the top right">`,'local')
 
 // Preserve the original gold emblem and frame the artwork without its wide margins.
-fs.writeFileSync('site/aumoha.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="211 221 580 580"><image width="1024" height="1024" href="data:image/jpeg;base64,'+fs.readFileSync('site/aumoha-logo.jpg').toString('base64')+'"/></svg>')
+fs.writeFileSync('apps/website/public/aumoha.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="211 221 580 580"><image width="1024" height="1024" href="data:image/jpeg;base64,'+fs.readFileSync('apps/website/public/aumoha-logo.jpg').toString('base64')+'"/></svg>')
 const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 for(const [key,title,summary,other,label] of [
  ['privacy','Privacy Policy','How AuMoha handles personal information across its website, app and related services.','terms','Terms &amp; Conditions'],
@@ -85,3 +85,8 @@ page('partners','Partner with AuMoha','Find the official application for rescuer
  <div class="role-picker"><div class="partner-heading"><div class="eyebrow">Partner with AuMoha</div><h1>How would you<br>like to help?</h1></div>
  <div class="applications" role="group" aria-label="Choose your application">${choices}</div>
  <a class="partner-help" href="/#how">Looking for rescue help? <u>See SOS guide</u></a></div>`,'partner-page')
+
+const paths=fs.readdirSync('apps/website/public',{recursive:true})
+ .filter(file=>file==='index.html'||file.endsWith('/index.html'))
+ .map(file=>'/'+file.slice(0,-'index.html'.length)).sort()
+fs.writeFileSync('apps/website/src/routes.json',JSON.stringify(paths,null,2)+'\n')
