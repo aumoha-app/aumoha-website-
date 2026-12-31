@@ -52,14 +52,18 @@ for(const [key,title,summary,other,label] of [
 }
 
 const applications=[
- ['rescuers','Rescuers & volunteers','Choose rescuer, feeder, foster, volunteer or animal lover. Share your area and the help you can offer.'],
- ['experts','Veterinarians & animal experts','Select your profession and provide your qualifications, experience and availability.'],
- ['caregivers','Pet care providers','Choose grooming, boarding or pet walking. Select all the services you offer.'],
- ['ngo','NGOs & shelters','Apply on behalf of an organisation. Describe your service area and animal welfare work.'],
- ['marketplace','Marketplace sellers','Introduce your business and the products you want to offer through AuMoha.']
+ ['rescuers','Rescuers & volunteers','heart-handshake'],
+ ['experts','Vets & animal experts','stethoscope'],
+ ['caregivers','Pet care providers','paw-print'],
+ ['ngo','NGOs & shelters','house-heart'],
+ ['marketplace','Marketplace sellers','store']
 ]
+const icon=name=>fs.readFileSync('website-content/icons/'+name+'.svg','utf8').replace('<svg','<svg aria-hidden="true"')
+const choices=applications.map(([slug,name,symbol])=>
+ `<a href="https://onboarding.aumoha.com/${slug}/index.html" aria-label="Apply as ${name}">
+ <span class="role-icon">${icon(symbol)}</span>${name}${icon('arrow-up-right')}</a>`).join('')
 page('partners','Partner with AuMoha','Find the official application for rescuers, volunteers, veterinary professionals, caregivers, NGOs and sellers.',
- `<div class="eyebrow">Join the network</div><h1>Partner with AuMoha</h1>
- <p>Choose the work you do. Each link opens the relevant form on <strong>onboarding.aumoha.com</strong>, where you can select your specific role.</p>
- <div class="applications">${applications.map(([slug,name,description])=>`<a href="https://onboarding.aumoha.com/${slug}/index.html"><div><h2>${name}</h2><p>${description}</p></div><span>Apply →</span></a>`).join('')}</div>
- <p>Need help for an animal right now? <a href="/#how"><u>See the SOS guide</u></a>.</p>`,'essay partner-page')
+ `<div class="partner-photo"><img src="/friends.webp" alt="A caregiver with a dog and a cat"></div>
+ <div class="role-picker"><div class="partner-heading"><div class="eyebrow">Partner with AuMoha</div><h1>How would you<br>like to help?</h1></div>
+ <div class="applications" role="group" aria-label="Choose your application">${choices}</div>
+ <a class="partner-help" href="/#how">Looking for rescue help? <u>See SOS guide</u></a></div>`,'partner-page')
