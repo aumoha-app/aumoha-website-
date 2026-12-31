@@ -52,8 +52,8 @@ button,.grid a:before{background:var(--blue)}
 #circle{background:#f8f9fc}
 @media(min-width:1050px){header{display:grid;grid-template-columns:1fr auto 1fr}nav{grid-area:1/1;gap:2vw}.sos{justify-self:end}}
 @media(max-width:950px){.hero{padding:3% 4% 0;grid-template-columns:52% 48%}.actions{padding-bottom:22px}.hero p{margin:14px 4% 18px 0}}
-@media(max-width:720px){.hero{padding:26px 4% 0}.pets{order:4;width:min(98%,390px)}.hero p{margin:14px auto 18px}.actions{padding-bottom:12px}.actions .btn{width:auto;padding:13px 17px;font-size:14px}.actions .outline{background:var(--yellow)}h1{font-size:clamp(30px,8vw,48px)}#pillars{padding-top:32px}}@font-face{font-family:'Fredoka';font-weight:700;font-display:swap;src:url(type0.ttf) format('truetype')}@font-face{font-family:'Nunito Sans';font-weight:400;font-display:swap;src:url(type1.ttf) format('truetype')}@font-face{font-family:'Nunito Sans';font-weight:700;font-display:swap;src:url(type2.ttf) format('truetype')}body,button,.btn{font-family:"Nunito Sans",sans-serif}
-h1,h2,h3,.brand{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:-.025em}
+@media(max-width:720px){.hero{padding:26px 4% 0}.pets{order:4;width:min(98%,390px)}.hero p{margin:14px auto 18px}.actions{padding-bottom:12px}.actions .btn{width:auto;padding:13px 17px;font-size:14px}.actions .outline{background:var(--yellow)}h1{font-size:clamp(30px,8vw,48px)}#pillars{padding-top:32px}}body,button,.btn{font-family:"DM Sans",sans-serif}
+h1,h2,h3,.brand{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.025em}
 h1{font-size:clamp(39px,5vw,78px);line-height:1.02}
 .brand{flex-direction:row;gap:7px;font-size:29px}
 
@@ -106,7 +106,7 @@ p,#circle article p{color:#504e48}
 #about #rescueTitle{font-size:26px;padding-right:42px}
 #rescueForm p,#intro label{font-size:15px}
 #intro label{display:block;font-weight:bold;margin:10px 0}
-#intro input,#intro textarea{display:block;width:100%;border:1px solid #a8b5ca;border-radius:12px;font:400 16px "Nunito Sans",sans-serif;padding:9px;margin-top:3px}
+#intro input,#intro textarea{display:block;width:100%;border:1px solid #a8b5ca;border-radius:12px;font:400 16px "DM Sans",sans-serif;padding:9px;margin-top:3px}
 #intro small{display:block;line-height:1.35}
 @media(max-width:850px){#about{grid-template-columns:1fr;gap:20px;padding:30px 5%}#about aside{padding:20px}.intent button{font-size:13px;padding:8px 10px}}#how{padding:28px 6% 36px}
 #how>p{margin:6px auto 16px}
@@ -116,8 +116,8 @@ p,#circle article p{color:#504e48}
 .switchSOS button:hover{background:#303d55;color:white}
 #how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1060px;margin:24px auto;padding:0;list-style:none;counter-reset:step;text-align:left}
 #how li{counter-increment:step;position:relative;padding-left:46px;font-size:15px;color:#454545}
-#how li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--blue);color:#111;font:700 18px/35px Fredoka,sans-serif;width:35px;text-align:center;border-radius:50%}
-#how strong{display:block;color:#111;font:700 19px/1.2 Fredoka,sans-serif;margin-bottom:5px}
+#how li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--blue);color:#111;font:700 18px/35px 'DM Sans',sans-serif;width:35px;text-align:center;border-radius:50%}
+#how strong{display:block;color:#111;font:700 19px/1.2 'DM Sans',sans-serif;margin-bottom:5px}
 #how small{display:block;color:#545454;margin:12px auto 3px;font-size:14px}
 #sosJoin{display:inline-block;background:none;font-size:15px;padding:7px;color:#111}
 #sosJoin:hover{background:var(--blue)}
@@ -170,7 +170,7 @@ header nav{gap:1vw;font-size:14px;white-space:nowrap}header{padding-inline:3%}
 #about #rescueTitle{font-size:26px;padding-right:42px}
 #rescueForm p,#intro label{font-size:15px}
 #intro label{display:block;font-weight:bold;margin:10px 0}
-#intro input,#intro textarea{display:block;width:100%;border:1px solid #a8b5ca;border-radius:12px;font:400 16px "Nunito Sans",sans-serif;padding:9px;margin-top:3px}
+#intro input,#intro textarea{display:block;width:100%;border:1px solid #a8b5ca;border-radius:12px;font:400 16px "DM Sans",sans-serif;padding:9px;margin-top:3px}
 #intro small{display:block;line-height:1.35}
 @media(max-width:850px){#about{grid-template-columns:1fr;gap:20px;padding:30px 5%}#about aside{padding:20px}.intent button{font-size:13px;padding:8px 10px}}#how{padding:28px 6% 36px}
 #how>p{margin:6px auto 16px}
@@ -180,8 +180,8 @@ header nav{gap:1vw;font-size:14px;white-space:nowrap}header{padding-inline:3%}
 .switchSOS button:hover{background:#303d55;color:white}
 #how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1060px;margin:24px auto;padding:0;list-style:none;counter-reset:step;text-align:left}
 #how li{counter-increment:step;position:relative;padding-left:46px;font-size:15px;color:#454545}
-#how li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--blue);color:#111;font:700 18px/35px Fredoka,sans-serif;width:35px;text-align:center;border-radius:50%}
-#how strong{display:block;color:#111;font:700 19px/1.2 Fredoka,sans-serif;margin-bottom:5px}
+#how li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--blue);color:#111;font:700 18px/35px 'DM Sans',sans-serif;width:35px;text-align:center;border-radius:50%}
+#how strong{display:block;color:#111;font:700 19px/1.2 'DM Sans',sans-serif;margin-bottom:5px}
 #how small{display:block;color:#545454;margin:12px auto 3px;font-size:14px}
 #sosJoin{display:inline-block;background:none;font-size:15px;padding:7px;color:#111}
 #sosJoin:hover{background:var(--blue)}

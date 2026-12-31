@@ -28,15 +28,6 @@ if(input){
  reset.onclick=()=>{input.value='';topic.value='';input.focus();filter()}
  input.oninput=filter;filter()
 }
-const devices=[...document.querySelectorAll('[data-device]')]
-if(devices.length){
- function choose(i){
- devices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
- document.querySelectorAll('[data-instructions]').forEach((p,j)=>p.hidden=j!==i)
- }
- devices.forEach((b,i)=>b.onclick=()=>choose(i))
- choose(/Android/i.test(navigator.userAgent)?1:/iPhone|iPad/i.test(navigator.userAgent)?0:2)
-}
 })()
 
 document.querySelector('#print')?.addEventListener('click',()=>window.print())
