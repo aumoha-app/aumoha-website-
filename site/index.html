@@ -5,7 +5,7 @@
 <link rel="icon" href="aumoha.svg"><link rel="stylesheet" href="core.css"><link rel="stylesheet" href="pages.css"><script defer src="pages.js"></script>
 <a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><img src="aumoha.svg" alt="">AuMoha</a>
 
-<nav id="navigation"><a href="#pillars">Services</a><a href="#how">SOS guide</a><a href="#circle">Mohalla Circle</a><a href="#partners">Partners</a><a href="/guides/">Care guides</a><a href="/install/">Install app</a></nav><a class="btn sos" href="https://aumoha.com/sos">Rescue SOS →</a><button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button></header>
+<nav id="navigation"><a href="#pillars">Services</a><a href="#how">SOS guide</a><a href="#circle">Mohalla Circle</a><a href="/partners/">Partners</a><a href="/guides/">Care guides</a><a href="/install/">Install app</a></nav><a class="btn sos" href="https://aumoha.com/sos">Rescue SOS →</a><button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button></header>
 <main id="main"><section class="hero"><div class="pets"><img src="pets.png" alt="A Labrador puppy and kitten with two illustrated caregivers"></div><h1>Care for pets.<br>A lifeline for strays.</h1>
 <p>Find a vet or arrange daily care for your pet. When a street animal needs help, use Rescue SOS to reach out to your neighbourhood.</p>
 <div class="actions"><a class="btn" href="#pillars">Explore care →</a><a class="btn outline" href="https://aumoha.com/sos">Report an SOS →</a></div></section>
@@ -35,7 +35,7 @@
 <a class="btn sos" href="https://aumoha.com/circle">Find nearby requests →</a>
 </div>
 <small>SOS requests go to the community. A response depends on local availability. No ambulance is dispatched automatically.</small>
-<button id="sosJoin" aria-haspopup="dialog">Want to help regularly? <u>Connect as a rescuer →</u></button>
+<a id="sosJoin" href="https://onboarding.aumoha.com/rescuers/index.html">Want to help regularly? <u>Join the rescue network →</u></a>
 </section>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{document.querySelector("#helpSteps").onclick=()=>document.querySelector("[aria-controls=helpGuide]").click()});const guides=document.querySelectorAll('.switchSOS button');
@@ -43,7 +43,7 @@ guides.forEach(choice=>choice.onclick=()=>guides.forEach(b=>{
  b.setAttribute('aria-pressed',String(b===choice));
  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==choice;
 }));
-document.querySelector('#sosJoin').onclick=()=>document.querySelector('#rescueForm').showModal();
+
 </script>
 <div class="trail"><a href="/journey/">Follow the rescue-to-recovery journey →</a></div>
 <section id="circle"><img src="circle.jpg" alt="Neighbours spending time with street dogs"><article><h2>Mohalla Circle</h2>
@@ -54,28 +54,8 @@ document.querySelector('#sosJoin').onclick=()=>document.querySelector('#rescueFo
 <a class="btn" href="https://aumoha.com/circle">Open Mohalla →</a> <a class="btn outline" href="/rourkela/">Explore Rourkela →</a></article></section>
 <section id="partners" class="info">
 <div><h2>Partner with AuMoha</h2><p>From vet visits to street rescues, find your role in local animal care.</p></div>
-<button id="choose" aria-haspopup="dialog">Explore 9 roles →</button>
-<dialog id="roles" aria-labelledby="roleTitle">
-<form method="dialog"><button aria-label="Close role picker">×</button></form>
-<h2 id="roleTitle">Choose your partner role</h2>
-<div class="choices" role="group" aria-label="Partner roles"><button type="button" data-note="Offer online consultations and scheduled clinic visits. Include your registration, practice location and availability." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Veterinarians">Veterinarians</button><button type="button" data-note="Support behaviour, nutrition, training or physiotherapy. Describe your qualifications and specialist experience." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Animal%20experts">Animal experts</button><button type="button" data-note="Provide gentle coat care. Describe your handling methods and how you sanitise equipment." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Groomers">Groomers</button><button type="button" data-note="Offer supervised stays. Share your facilities, capacity and supervision arrangements." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Boarders">Boarders</button><button type="button" data-note="Provide regular walks. Include your routes, schedule and handling experience." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Pet%20walkers">Pet walkers</button><button type="button" data-note="Supply food, toys and care essentials. Describe your products, sourcing and delivery areas." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Marketplace%20sellers">Marketplace sellers</button><button type="button" data-note="Assess urgent cases and coordinate safe transport through Mohalla Circle. Review covers identity, operating area and safe handling orientation." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Rescuers">Rescuers</button><button type="button" data-note="Coordinate rehabilitation, shelter care and adoption. Share your organisation’s location, facilities and capacity." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20NGOs%20%26%20shelters">NGOs & shelters</button><button type="button" data-note="Help with feeding, fostering or transport. Share your city, availability and the tasks you can take on." data-mail="mailto:aumohaapp@gmail.com?subject=AuMoha%20onboarding%20%E2%80%93%20Volunteers">Volunteers</button></div>
-<div class="roleInfo" aria-live="polite"><h3></h3><p></p><a class="btn">Ask about onboarding →</a></div>
-<small>Include your locality in your email. AuMoha reviews every application before listing a partner.</small>
-</dialog>
+<a class="btn" id="choose" href="/partners/">Find your application →</a>
 </section>
-<script>
-const picker=document.querySelector('#roles'), choices=picker.querySelectorAll('.choices button');
-function showRole(b){
- choices.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
- picker.querySelector('h3').textContent=b.textContent;
- picker.querySelector('p').textContent=b.dataset.note;
- const action=picker.querySelector("a");const rescue=b.textContent==="Rescuers";action.href=rescue?"#rescueForm":b.dataset.mail;action.textContent=rescue?"Connect as a rescuer →":"Ask about onboarding →";action.onclick=rescue?e=>{e.preventDefault();picker.close();contact.showModal()}:null;
-}
-choices.forEach(b=>b.onclick=()=>showRole(b));
-showRole(choices[0]);
-document.querySelector('#choose').onclick=()=>picker.showModal();
-
-</script>
 <section id="about">
 <div class="mission"><h2>One neighbourhood, many helping hands.</h2>
 <p>See how neighbours, rescuers and vets share the work.</p>
@@ -86,44 +66,20 @@ document.querySelector('#choose').onclick=()=>picker.showModal();
 <button aria-pressed="false" data-story="Bring back the spirit of the Indian mohalla. Learn who feeds the animals on your lane and offer to cover a day when they’re away.">Cultural Revival</button>
 </div>
 <p id="story" aria-live="polite"></p></div>
-<aside><h3>Do you rescue animals?</h3><p>Share your locality and the help you can offer. Our team reviews introductions before connecting rescuers with the community.</p>
-<button id="join" aria-haspopup="dialog">Connect as a rescuer →</button>
-</aside>
-<dialog id="rescueForm" aria-labelledby="rescueTitle">
-<form method="dialog"><button aria-label="Close rescuer form">×</button></form>
-<h2 id="rescueTitle">Introduce yourself to AuMoha</h2>
-<p>This email is for joining the network. For an animal in distress, use <a href="https://aumoha.com/sos">Rescue SOS</a>.</p>
-<form id="intro">
-<label>Your name<input required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
-<label>City and neighbourhood<input required maxlength="100" placeholder="Locality only, no street address" pattern=".*\S.*"></label>
-<label>Contact email<input type="email" required autocomplete="email" maxlength="120"></label>
-<label>How can you help?<textarea required rows="2" maxlength="350" placeholder="For example, transport on weekends or short-term fostering"></textarea></label>
-<small>Review and send your details to aumohaapp@gmail.com in your email app. This page doesn’t store your details or send them automatically. <a href="/privacy/" target="_blank" rel="noopener"><u>Privacy Policy</u></a></small>
-<button type="submit">Prepare email →</button>
-<p id="fallback" hidden>If your email app didn’t open, copy your introduction and email it to aumohaapp@gmail.com.<textarea readonly aria-label="Your introduction"></textarea></p>
-</form></dialog></section>
+<aside><h3>Want to help locally?</h3><p>Join the rescue network as a rescuer, feeder, foster carer or volunteer.</p>
+<a class="btn" id="join" href="https://onboarding.aumoha.com/rescuers/index.html">Join the network →</a>
+</aside></section>
 <script>
 const values=document.querySelectorAll('.intent button'), story=document.querySelector('#story');
 function readValue(b){values.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));story.textContent=b.dataset.story}
 values.forEach(v=>v.onclick=()=>readValue(v));readValue(values[0]);
-const contact=document.querySelector('#rescueForm'),intro=document.querySelector('#intro'),fallback=document.querySelector('#fallback');
-document.querySelector('#join').onclick=()=>contact.showModal();
-contact.onclose=()=>{intro.reset();fallback.hidden=true;intro.querySelector("textarea").setCustomValidity("");fallback.querySelector('textarea').value=''};
-intro.oninput=()=>{fallback.hidden=true;intro.querySelector("textarea").setCustomValidity("")};
-intro.onsubmit=e=>{
- e.preventDefault();
- const note=intro.querySelector("textarea");if(!note.value.trim()){note.setCustomValidity("Tell us how you can help.");note.reportValidity();return}const fields=Array.from(intro.querySelectorAll('label')).map(l=>l.firstChild.textContent+': '+l.lastElementChild.value.trim());
- const body=['Hello AuMoha,','I would like to connect with the local rescue network.',...fields].join('\n');
- fallback.querySelector('textarea').value=body;fallback.hidden=false;
- location.href='mailto:aumohaapp@gmail.com?subject=Rescuer%20introduction&body='+encodeURIComponent(body)
-};
 </script>
 <section class="page preview"><div class="collection-head"><h2>Care guides</h2><a href="/guides/">All guides →</a></div>
 <div class="reads"><!--guides--><a href="/guides/report-an-injured-street-dog/" data-guide="Rescue" data-search="A useful report helps a responder find the right place without asking you to put yourself in danger. Start with what you can see."><img src="/community.webp" alt="" loading="lazy"><div><span class="eyebrow">Rescue</span><h3>How to report an injured street dog safely</h3></div></a><a href="/guides/prepare-for-a-vet-consultation/" data-guide="Pet care" data-search="An accurate timeline gives a vet a better starting point than a long list of possible diagnoses. For urgent symptoms, contact a local clinic immediately."><img src="/care.jpg" alt="" loading="lazy"><div><span class="eyebrow">Pet care</span><h3>What to prepare for a veterinary consultation</h3></div></a><a href="/guides/fostering-for-the-first-time/" data-guide="Community" data-search="Temporary care works best when everyone understands what happens if the placement lasts longer than expected."><img src="/friends.webp" alt="" loading="lazy"><div><span class="eyebrow">Community</span><h3>Before you foster a dog or cat for the first time</h3></div></a><!--end--></div></section></main>
 <footer>
 <div class="identity"><a class="brand" href="/"><img src="aumoha.svg" alt="">AuMoha</a><a href="mailto:aumohaapp@gmail.com">aumohaapp@gmail.com</a></div>
 <div><strong>Explore</strong><a href="/guides/">Care guides</a><a href="/journey/">Rescue journey</a><a href="/rourkela/">Rourkela</a></div>
-<div><strong>AuMoha</strong><a href="https://aumoha.com/">Open app →</a><a href="/install/">Install app</a><a href="/#partners">Partners</a><a href="/#about">About us</a></div>
+<div><strong>AuMoha</strong><a href="https://aumoha.com/">Open app →</a><a href="/install/">Install app</a><a href="/partners/">Partners</a><a href="/#about">About us</a></div>
 <section class="legal-links" aria-label="Legal"><strong>Legal</strong><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></section>
 </footer><script>const filters=document.querySelectorAll(".filters button");filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(t=>t.setAttribute("aria-pressed",t===b));document.querySelectorAll(".grid a").forEach((a,j)=>a.hidden=i!==0&&[1,1,2,3][j]!==i)})</script></html>
 
