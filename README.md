@@ -4,7 +4,7 @@ The consumer website on `main` uses the community design. Onboarding, workspace 
 
 ## Website versions
 
-- `main` — current website in `apps/website/public`. Run `node website-content/build.mjs` from the repository root after editing secondary page content. Commit the generated pages and route list together.
+- `main` — current website in `apps/website/public`. Run `node website-content/build.mjs` from the repository root after editing `website-content/home.html` or secondary page content. Commit the generated pages and route list together.
 - `archive/latest-redesign` — previous redesign before the community homepage became the default.
 - `archive/original-website` — original Next.js homepage.
 - `feature/premium-brand-website` — premium design.

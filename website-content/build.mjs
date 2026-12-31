@@ -3,27 +3,37 @@ import articles from './articles.mjs'
 import {journey} from './journey.mjs'
 const header=fs.readFileSync('website-content/header.html','utf8').replaceAll('href="#','href="/#').replace('href="/#main"','href="#main"').replace('src="aumoha.svg"','src="/aumoha.svg"')
 const footer=fs.readFileSync('website-content/footer.html','utf8').replace('src="aumoha.svg"','src="/aumoha.svg"')
+const navigation=header.replace(/<nav[^]*?<\/header>/,`<nav id="navigation"><a href="/#pillars">Services</a><a href="/#circle">Community</a><a href="/#partners">Partners</a><a href="/guides/">Journal</a><a href="/#about">About</a></nav>
+<a class="urgent" href="https://aumoha.com/sos" aria-label="Rescue SOS">SOS</a><a class="launch" href="https://aumoha.com/">Open app ↗</a><button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button></header>`)
+const directory=footer.replace('Care guides','Journal').replace('<strong>Explore</strong>','<strong>Explore</strong><a href="/#how">SOS guide</a>')
 function page(path,title,desc,body,css='',type='WebPage'){
  const dir='apps/website/public/'+path
  fs.mkdirSync(dir,{recursive:true})
+ const partner=path.split('/')[0]==='partners'
+ const back=path.startsWith('guides/')?'':`<a class="back-home" href="/">← Home</a>`
  const schema={'@context':'https://schema.org','@type':type,headline:title,description:desc,publisher:{'@type':'Organization',name:'AuMoha'}}
- fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | AuMoha</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="/aumoha.svg"><link rel="stylesheet" href="/core.css"><link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script></head><body>${header}<main id="main" class="page ${css}">${body}</main>${footer}</body></html>`)
+ fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | AuMoha</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="icon" href="/aumoha.svg"><link rel="stylesheet" href="/core.css"><link rel="stylesheet" href="/pages.css">${partner?'':'<link rel="stylesheet" href="/community.css">'}<script defer src="/pages.js"></script></head><body>${partner?header:navigation}<main id="main" class="page ${css}">${partner?'':back}${body}</main>${partner?footer:directory}</body></html>`)
 }
 const link=(href,text)=>`<a class="btn" href="${href}">${text} →</a>`
 const image=src=>`<img src="/${src}" alt="" loading="lazy">`
+const minutes=id=>Math.max(1,Math.ceil(articles.find(a=>a[0]===id).slice(4,-1).join(' ').split(/\s+/).length/200))
 const card=([id,title,topic,pic,desc],homepage=false)=>{
  const heading=homepage?'h3':'h2'
- return `<a href="/guides/${id}/" data-guide="${topic}" data-search="${desc}">${image(pic)}<div><span class="eyebrow">${topic}</span><${heading}>${title}</${heading}></div></a>`
+ return `<a href="/guides/${id}/" data-guide="${topic}" data-search="${desc}">${image(pic)}<div><span class="eyebrow">${topic} · ${minutes(id)} min read</span><${heading}>${title}</${heading}></div></a>`
 }
-page('guides','Animal care guides','Practical advice for pet families, rescuers and neighbours.',`<div class="collection-head"><h1>Care guides</h1>
+const home=fs.readFileSync('website-content/home.html','utf8')
+fs.writeFileSync('apps/website/public/index.html',home.replace('<!--navigation-->',navigation)
+ .replace('<!--footer-->',directory).replace('<!--stories-->',[0,2,4].map(i=>card(articles[i],true)).join('')))
+page('guides','The AuMoha Journal','Practical advice for pet families, rescuers and neighbours.',`<div class="collection-head"><h1>The AuMoha Journal</h1>
 <div class="tools"><label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search guides" placeholder="Search guides"></label>
 <select id="topic" aria-label="Filter by topic"><option value="">All topics</option>${[...new Set(articles.map(a=>a[2]))].map(t=>'<option>'+t+'</option>').join('')}</select></div></div>
 <div class="feedback"><span id="results" role="status"></span><button id="reset" hidden>Clear filters</button></div>
 <div class="reads">${articles.map(article=>card(article)).join('')}</div>`,'library','CollectionPage')
 const next={'/rescue':['/#how','Read the SOS guide'],'/explore#journey':['/journey/','Follow the rescue journey'],'/explore#vets':['https://aumoha.com/vet-consult','Open vet consultations'],'/services':['/#pillars','Explore pet care'],'/community':['/#circle','Explore Mohalla Circle'],'/rourkela':['/rourkela/','Explore Rourkela'],'/install':['/install/','View install instructions']}
 for(const [id,title,topic,pic,desc,...parts] of articles){
+ const related=articles.filter(a=>a[0]!==id).sort((a,b)=>Number(b[2]===topic)-Number(a[2]===topic)).slice(0,2)
  const destination=next[parts.pop()]
- page('guides/'+id,title,desc,`<div class="crumb"><a href="/guides/">Care guides</a> / ${topic}</div><h1>${title}</h1><p>${desc}</p>${image(pic)}${parts.map(part=>{const [h,p]=part.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')}${link(...destination)}`,'essay reading','Article')
+ page('guides/'+id,title,desc,`<div class="crumb"><a href="/guides/">← Journal</a> / ${topic} · ${minutes(id)} min read</div><h1>${title}</h1><p>${desc}</p>${image(pic)}${parts.map(part=>{const [h,p]=part.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')}${link(...destination)}<aside class="more"><h2>Related reading</h2>${related.map(([slug,name])=>`<a href="/guides/${slug}/">${name} →</a>`).join('')}</aside>`,'essay reading','Article')
 }
 page('journey','From rescue to recovery','Explore nine steps in an animal rescue, from the first report to continued care.',`<div class="eyebrow">Community rescue</div><h1>From rescue to recovery</h1><p>Who helps at each step? Follow one possible path. Local support varies and opening SOS does not guarantee a response. For urgent help, contact a nearby vet or rescue group directly.</p>${link('/#how','How SOS works')}<div class="steps">${journey.map(([t,p],i)=>'<details name="stage" '+(i===0?'open':'')+'><summary><b>'+(i+1)+'</b>'+t+'</summary><p>'+p+'</p></details>').join('')}</div>${link('/guides/rescue-handover/','Read the handover checklist')}`,'essay')
 page('rourkela','Animal care in Rourkela','Join local animal care efforts in Rourkela, Odisha.',`<div><div class="eyebrow">Rourkela · Odisha</div><h1>Start with your street.</h1><p>Rourkela is AuMoha’s proposed first city. Talk to the people who already care for animals in your lane, then check Mohalla Circle for local updates. Coverage varies by area.</p>${link('https://aumoha.com/circle','Open Mohalla Circle')}<h2>Offer a helping hand</h2><p>Agree on a water bowl rota, volunteer for transport or help coordinate a clinic visit.</p><a href="/guides/rourkela-community-animal-care/"><u>Start a neighbourhood care circle →</u></a><p><a href="/partners/">Explore partner roles →</a></p></div>${image('circle.jpg')}`,'local')
