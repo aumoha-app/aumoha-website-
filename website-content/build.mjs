@@ -14,6 +14,16 @@ function page(path,title,desc,body,css='',type='WebPage'){
 }
 const link=(href,text)=>`<a class="btn" href="${href}">${text} →</a>`
 const photos=JSON.parse(fs.readFileSync('website-content/photos.json','utf8'))
+const portraits = {
+ vet: ['essentials', 'Rabbit beside fresh greens', 'Make a note of any changes in appetite before the appointment.', '0%'],
+ foster: ['daily', 'Dog resting by a front door', 'Set aside a quiet place where a foster animal can settle in.', '40%'],
+ photography: ['support', 'Ginger cat sitting in sunlight against a plain wall', 'A plain background keeps the animal visible and private details out of frame.', '58%']
+}
+function articleFigure(pic){
+ if (!portraits[pic]) return `<figure>${image(pic,'article')}<figcaption>Photo via <a href="${photos[pic].source}">${photos[pic].provider}</a></figcaption></figure>`
+ const [file,alt,caption,focus] = portraits[pic]
+ return `<figure><img src="/service-photos/${file}.webp" alt="${alt}" style="object-position:50% ${focus}" fetchpriority="high"><figcaption>${caption}</figcaption></figure>`
+}
 function image(key,usage){
  const {alt}=photos[key]
  const src='/guide-photos/'+key
@@ -36,7 +46,7 @@ const next={'/rescue':['/#how','Read the SOS guide'],'/explore#journey':['/#how'
 for(const [id,title,topic,pic,desc,...parts] of articles){
  const related=articles.filter(a=>a[0]!==id).sort((a,b)=>Number(b[2]===topic)-Number(a[2]===topic)).slice(0,2)
  const destination=next[parts.pop()]
- page('guides/'+id,title,desc,`<div class="crumb"><a href="/guides/">← Care guides</a> / ${topic} · ${minutes(id)} min read</div><h1>${title}</h1><p>${desc}</p><figure>${image(pic,'article')}<figcaption>Photo via <a href="${photos[pic].source}">${photos[pic].provider}</a></figcaption></figure>${parts.map(part=>{const [h,p]=part.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')}${link(...destination)}<aside class="more"><h2>Related reading</h2>${related.map(([slug,name])=>`<a href="/guides/${slug}/">${name} →</a>`).join('')}</aside>`,'essay reading','Article')
+ page('guides/'+id,title,desc,`<div class="crumb"><a href="/guides/">← Care guides</a> / ${topic} · ${minutes(id)} min read</div><h1>${title}</h1><p>${desc}</p>${articleFigure(pic)}${parts.map(part=>{const [h,p]=part.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')}${link(...destination)}<aside class="more"><h2>Related reading</h2>${related.map(([slug,name])=>`<a href="/guides/${slug}/">${name} →</a>`).join('')}</aside>`,'essay reading','Article')
 }
 const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 for(const [key,title,summary,other,label] of [

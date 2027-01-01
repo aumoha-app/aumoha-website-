@@ -295,12 +295,7 @@ h1,h2,h3,.brand{letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(36px,4
 #partners .partner-photo{width:min(43%,520px);overflow:hidden;border-radius:24px}
 #partners .partner-photo img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover;object-position:45% 12%}
 @media(max-width:760px){#partners .partner-photo{width:100%}}
-#circle .circle-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1vw,14px);align-self:center;margin:0 auto 24px;max-width:650px}
-#circle .circle-photo{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:var(--focus);border-radius:clamp(14px,2vw,26px);margin:0}
-/* Keep photography in natural colour, with a separate focal point per card. */
-#pillars .grid a:has(.service-photo)::before{display:none}
-#pillars .grid .service-photo{height:auto;aspect-ratio:5/4;object-fit:cover;object-position:var(--focus);mix-blend-mode:normal}
-@media(max-width:600px){#pillars .grid .service-photo{aspect-ratio:1}}
+#circle img.neighbour{height:auto;aspect-ratio:4/3;align-self:center;object-position:68% 15%}
 </style>
 <nav><a href="#pillars">Services</a><a href="#how">SOS guide</a><a href="#circle">Mohalla Circle</a><a href="#partners">Partners</a><a href="#about">About</a></nav><a class="btn sos" href="https://aumoha.com/sos">Rescue SOS ↗</a></header>
 <main id="main"><section class="hero"><div class="pets"><img src="pets.png" alt="A Labrador puppy and kitten with two illustrated caregivers"></div><h1>Care for pets.<br>A lifeline for strays.</h1>
@@ -308,10 +303,10 @@ h1,h2,h3,.brand{letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(36px,4
 <div class="actions"><a class="btn" href="#pillars">Explore care →</a><a class="btn outline" href="https://aumoha.com/sos">Report an SOS ↗</a></div></section>
 <section id="pillars"><h2>Our services</h2><p>Choose a service to open Aumoha. Sign in to check availability in your area.</p>
 <div class="filters" role="group" aria-label="Filter services"><button aria-pressed="true">All</button><button aria-pressed="false">Health</button><button aria-pressed="false">Daily care</button><button aria-pressed="false">Shop</button></div><div class="grid">
-<a href="https://aumoha.com/vet-consult"><img class="service-photo" style="--focus:62% 50%" src="service-photos/consultation.webp" alt="Vet examining a dog with a stethoscope" loading="lazy" decoding="async"><h3>Veterinary care</h3><p>Consult a vet online or schedule a clinic visit where available.</p></a>
-<a href="https://aumoha.com/expert-support"><img class="service-photo" style="--focus:50% 43%" src="service-photos/guidance.webp" alt="Animal care professional working with a dog" loading="lazy" decoding="async"><h3>Expert support</h3><p>Get help with behaviour, nutrition, training and physiotherapy.</p></a>
-<a href="https://aumoha.com/pet-care"><img class="service-photo" style="--focus:65% 50%" src="service-photos/bath.webp" alt="Groomer bathing a dog" loading="lazy" decoding="async"><h3>Grooming &amp; daily care</h3><p>Find grooming, boarding and neighbourhood walks.</p></a>
-<a href="https://aumoha.com/marketplace"><img class="service-photo" style="--focus:50% 65%" src="service-photos/food.webp" alt="Dry dog food being poured into a bowl" loading="lazy" decoding="async"><h3>Care essentials</h3><p>Shop the marketplace for food, enrichment toys and daily supplies.</p></a></div></section>
+<a href="https://aumoha.com/vet-consult"><img src="0.jpg" alt=""><h3>Veterinary care</h3><p>Consult a vet online or schedule a clinic visit where available.</p></a>
+<a href="https://aumoha.com/expert-support"><img src="1.jpg" alt=""><h3>Expert support</h3><p>Get help with behaviour, nutrition, training and physiotherapy.</p></a>
+<a href="https://aumoha.com/pet-care"><img src="2.jpg" alt=""><h3>Grooming &amp; daily care</h3><p>Find grooming, boarding and neighbourhood walks.</p></a>
+<a href="https://aumoha.com/marketplace"><img src="3.jpg" alt=""><h3>Care essentials</h3><p>Shop the marketplace for food, enrichment toys and daily supplies.</p></a></div></section>
 <section id="how" class="info">
 <h2>How Rescue SOS works</h2>
 <p>Sign in to Aumoha to report an animal or respond to a neighbour’s request.</p>
@@ -341,7 +336,7 @@ guides.forEach(choice=>choice.onclick=()=>guides.forEach(b=>{
  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==choice;
 }));
 </script>
-<section id="circle"><div class="circle-gallery"><img class="circle-photo" style="--focus:68% 18%" src="service-photos/vet.webp" alt="Tan and white dog sitting under leafy branches" loading="lazy" decoding="async"><img class="circle-photo" style="--focus:48% 60%" src="service-photos/support.webp" alt="Ginger cat relaxing in a patch of sunlight" loading="lazy" decoding="async"><img class="circle-photo" style="--focus:55% 45%" src="service-photos/daily.webp" alt="Collared dog resting by the front door" loading="lazy" decoding="async"><img class="circle-photo" style="--focus:45% 0%" src="service-photos/essentials.webp" alt="Rabbit beside a bunch of fresh greens" loading="lazy" decoding="async"></div><article><h2>Mohalla Circle</h2>
+<section id="circle"><img class="neighbour" src="service-photos/vet.webp" alt="Tan and white dog sitting in the shade of a tree" loading="lazy"><article><h2>Mohalla Circle</h2>
 <p>Meet the people who care for animals on your street. Share updates and find out who can help nearby.</p>
 <details open><summary>Find local support</summary><p>Look for feeders, rescuers, volunteers, foster homes and animal welfare groups in your area.</p></details>
 <details><summary>Coordinate a rescue</summary><p>Open a nearby request and select “I can help” to offer transport, a vet visit, foster care or other support. <a href="#how" id="helpSteps"><u>See the steps</u></a>.</p></details>
