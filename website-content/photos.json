@@ -1,0 +1,42 @@
+{
+  "foster": {
+    "alt": "A person hugs a golden dog outdoors",
+    "provider": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?w=1200&q=83"
+  },
+  "grooming": {
+    "alt": "A golden retriever being washed in a bath",
+    "provider": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1200&q=83"
+  },
+  "handover": {
+    "alt": "A dog in a red scarf looks up at a caregiver",
+    "provider": "Pexels",
+    "source": "https://images.pexels.com/photos/1904106/pexels-photo-1904106.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "neighbours": {
+    "alt": "A tabby cat sits beside a fence in the sunshine",
+    "provider": "Pexels",
+    "source": "https://images.pexels.com/photos/7210757/pexels-photo-7210757.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "phone": {
+    "alt": "A person tapping a smartphone screen",
+    "provider": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=1200&q=83"
+  },
+  "photography": {
+    "alt": "A dog photographed from above beside a pair of trainers",
+    "provider": "Pexels",
+    "source": "https://images.pexels.com/photos/1904104/pexels-photo-1904104.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "rescue": {
+    "alt": "A brown dog leans towards a hand at a shelter gate",
+    "provider": "Pexels",
+    "source": "https://images.pexels.com/photos/1904105/pexels-photo-1904105.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "vet": {
+    "alt": "A veterinarian listens to a dog’s chest with a stethoscope",
+    "provider": "Pexels",
+    "source": "https://images.pexels.com/photos/6235233/pexels-photo-6235233.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  }
+}
